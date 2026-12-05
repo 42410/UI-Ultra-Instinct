@@ -49,7 +49,7 @@ app.get("/api/projects", (_req, res) => {
 });
 app.post("/api/projects", (req, res) => {
   const now = new Date().toISOString();
-  const p = { id: req.body.id || randomUUID(), title: req.body.title || "Untitled animation", scenes: req.body.scenes || [], characters: req.body.characters || [], updatedAt: now, createdAt: req.body.createdAt || now };
+  const p = { ...req.body, id: req.body.id || randomUUID(), title: req.body.title || "Untitled animation", scenes: req.body.scenes || [], characters: req.body.characters || [], clips: req.body.clips || [], voiceAssets: req.body.voiceAssets || [], notes: req.body.notes || "", updatedAt: now, createdAt: req.body.createdAt || now };
   fs.writeFileSync(projectPath(p.id), JSON.stringify(p, null, 2));
   res.json(p);
 });
