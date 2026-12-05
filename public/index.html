@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12"><title>UI — Ultra Instinct</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">UI</div><div><strong>ULTRA INSTINCT</strong><small>ANIMATION STUDIO</small></div></div>
+  <button class="new-project" id="newProject">＋ <span>New project</span></button>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav-item active" data-view="studio">◈ <span>Studio</span></button>
+  <button class="nav-item" data-view="projects">▤ <span>My projects</span></button>
+  <button class="nav-item" data-view="characters">♙ <span>Characters</span></button>
+  <button class="nav-item" data-view="assets">▧ <span>Assets library</span></button>
+  <div class="nav-label">CREATE</div>
+  <button class="nav-item" data-mode="text">✦ <span>Text to animation</span></button>
+  <button class="nav-item" data-mode="image">▣ <span>Image to video</span></button>
+  <button class="nav-item" data-mode="story">▤ <span>Story to scenes</span></button>
+  <div class="sidebar-bottom"><div class="status-dot"></div><span>Local studio</span><span class="version">v1.0</span></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">CREATIVE WORKSPACE / <span id="crumb">STUDIO</span></div><h1 id="pageTitle">Animation studio</h1></div><div class="top-actions"><span class="save-state" id="saveState">● All changes local</span><button class="icon-btn" id="refreshProjects" title="Refresh projects">↻</button><div class="avatar">U</div></div></header>
+<section id="studioView" class="view">
+<div class="workspace-grid">
+  <section class="panel prompt-panel">
+    <div class="panel-heading"><div><span class="step">01</span><h2>Describe your animation</h2></div><span class="pill">AI GENERATION</span></div>
+    <div class="mode-tabs"><button class="mode-tab active" data-mode="text">Text to video</button><button class="mode-tab" data-mode="image">Image to video</button><button class="mode-tab" data-mode="story">Story / script</button></div>
+    <label class="field-label" for="projectTitle">PROJECT NAME</label><input id="projectTitle" class="text-input" placeholder="Untitled animation" value="My first animation">
+    <label class="field-label" for="prompt">YOUR CREATIVE PROMPT</label><textarea id="prompt" rows="7" placeholder="Describe the scene, characters, action, camera movement, lighting and visual style…">A cinematic animated scene of a young explorer walking through a glowing ancient forest at dusk. Fireflies drift through the air, soft volumetric light rays, expressive character animation, slow camera push-in, rich colors, detailed 3D animation.</textarea>
+    <div class="prompt-hint">Tip: Include subject + action + environment + camera + visual style for stronger results.</div>
+    <div id="imageUploadWrap" class="upload-wrap hidden"><label for="imageInput" class="upload-box"><span class="upload-icon">＋</span><strong>Choose a reference image</strong><small>PNG, JPG or WEBP · Max 100 MB</small></label><input id="imageInput" type="file" accept="image/*" hidden><div id="imageName" class="upload-name"></div></div>
+    <div class="settings-grid"><div><label class="field-label" for="style">VISUAL STYLE</label><select id="style" class="text-input"><option value="cinematic 3D animation">Cinematic 3D</option><option value="2D anime animation">2D anime</option><option value="hand-drawn 2D cartoon">2D cartoon</option><option value="stylized stop motion animation">Stop motion</option><option value="cinematic realistic film">Realistic cinematic</option></select></div><div><label class="field-label" for="aspect">ASPECT RATIO</label><select id="aspect" class="text-input"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:5</option></select></div></div>
+    <button id="generateBtn" class="primary-btn"><span>✦</span> Generate animation <span class="btn-arrow">→</span></button>
+    <p class="fine-print">Generation uses your configured Replicate model and may incur provider charges.</p>
+  </section>
+  <section class="panel preview-panel">
+    <div class="panel-heading"><div><span class="step">02</span><h2>Preview canvas</h2></div><span class="pill muted" id="previewStatus">READY</span></div>
+    <div class="preview-stage" id="previewStage"><div class="preview-orbit"><div class="orbit-ring"></div><div class="orbit-core">UI</div></div><h3>Your next scene starts here</h3><p>Describe an idea and generate your first clip.</p><div class="preview-meta"><span>◫ 16:9</span><span>◷ Waiting for prompt</span></div></div>
+    <div class="preview-controls"><span id="generationMessage">No generation running</span><button class="small-btn" id="downloadBtn" disabled>↓ Export clip</button></div>
+    <div class="progress-track"><div id="progressBar"></div></div>
+  </section>
+</div>
+<section class="panel timeline-panel"><div class="panel-heading"><div><span class="step">03</span><h2>Scene timeline</h2></div><div class="timeline-actions"><span class="pill muted" id="clipCount">0 CLIPS</span><button class="small-btn" id="exportBtn">Export video ↗</button></div></div><div class="timeline-ruler"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span><span>00:20</span><span>00:25</span></div><div id="timelineTracks"><div class="empty-track"><span>＋</span> Generate a clip to add it to your timeline</div></div></section>
+</section>
+<section id="projectsView" class="view hidden"><div class="section-intro"><h2>Your projects</h2><p>Projects are saved locally on this computer.</p></div><div id="projectGrid" class="project-grid"></div></section>
+<section id="charactersView" class="view hidden"><div class="section-intro"><h2>Character workspace</h2><p>Keep your character concepts and descriptions organized for upcoming scenes.</p></div><div class="panel character-panel"><div class="character-symbol">♙</div><h3>Build your cast</h3><p>Character management is ready for your next workflow phase. Add character names and descriptions to your project prompt for now.</p><button class="small-btn" data-go-studio>Open studio</button></div></section>
+<section id="assetsView" class="view hidden"><div class="section-intro"><h2>Assets library</h2><p>Reference images uploaded to this studio are stored locally.</p></div><div id="assetGrid" class="asset-grid"><div class="empty-card">Uploaded references will appear here.</div></div></section>
+<footer>UI — ULTRA INSTINCT <span>CREATE WORLDS. FRAME BY FRAME.</span></footer>
+</main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body></html>
