@@ -73,6 +73,20 @@ app.post("/api/upload", upload.single("file"), (req, res) => {
   res.json({ url: `/assets/${name}`, name: req.file.originalname, type: req.file.mimetype });
 });
 
+async function localImageAsDataUri(imageUrl) {
+  try {
+    const parsed = new URL(imageUrl, `http://127.0.0.1:${PORT}`);
+    if (parsed.pathname.startsWith("/assets/")) {
+      const file = path.join(ASSETS, path.basename(parsed.pathname));
+      if (fs.existsSync(file)) {
+        const ext = path.extname(file).toLowerCase();
+        const mime = ext === ".png" ? "image/png" : ext === ".webp" ? "image/webp" : ext === ".gif" ? "image/gif" : "image/jpeg";
+        return `data:${mime};base64,${fs.readFileSync(file).toString("base64")}`;
+      }
+    }
+  } catch {}
+  return imageUrl;
+}
 app.post("/api/generate", async (req, res) => {
   const token = process.env.REPLICATE_API_TOKEN;
   if (!token) return res.status(400).json({ error: "Add your Replicate API token to the .env file, then restart the studio." });
@@ -81,7 +95,7 @@ app.post("/api/generate", async (req, res) => {
     const response = await fetch(`https://api.replicate.com/v1/models/${model}/predictions`, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", Prefer: "wait=1" },
-      body: JSON.stringify({ input: { prompt: String(req.body.prompt || ""), ...(req.body.image ? { first_frame_image: req.body.image } : {}) } })
+      body: JSON.stringify({ input: { prompt: String(req.body.prompt || ""), ...(req.body.image ? { first_frame_image: await localImageAsDataUri(req.body.image) } : {}) } })
     });
     const data = await response.json();
     if (!response.ok) return res.status(response.status).json({ error: data.detail || data.title || "Generation request failed.", details: data });
