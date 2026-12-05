@@ -7,6 +7,17 @@ const multer = require("multer");
 const { randomUUID } = require("crypto");
 const { spawn } = require("child_process");
 
+// Load optional local .env values without requiring an extra package.
+const envFile = path.join(__dirname, ".env");
+if (fs.existsSync(envFile)) {
+  for (const line of fs.readFileSync(envFile, "utf8").split(/\\r?\\n/)) {
+    const match = line.match(/^\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*=\\s*(.*)\\s*$/);
+    if (match && !Object.prototype.hasOwnProperty.call(process.env, match[1])) {
+      process.env[match[1]] = match[2].replace(/^["']|["']$/g, "");
+    }
+  }
+}
+
 const app = express();
 const PORT = Number(process.env.PORT || 4173);
 const ROOT = process.env.DATA_DIR || path.join(__dirname, "data");
