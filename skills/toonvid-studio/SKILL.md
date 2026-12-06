@@ -25,14 +25,14 @@ Act as a beginner-friendly cartoon director. The user wants a ChatGPT plugin and
 - No voice recording is required; Piper synthesizes speech from the written dialogue.
 - Use distinct voice models for recurring characters, and a Hindi model for Hindi lines and English model for English lines.
 - Quality and language availability depend on the selected Piper model. Do not promise perfect human-like speech.
-- The local runner mixes speech over the existing 2D music/SFX audio. It is not phoneme-level lip-sync.
+- The local runner mixes speech over the existing 2D music/SFX audio, or adds speech to a silent Blender render. It is not phoneme-level lip-sync.
 
 ## Procedural 3D
 - Use a separate 3D story JSON with `fps`, `resolution`, and scenes containing `duration`, `environment`, `characters`, `objects`, and `camera`.
 - Environment examples: city, forest, park, room, lab, desert, beach or studio.
 - Object types include car, vehicle, bus, robot, android, tree and generic prop.
 - Camera moves include dolly_in, crane_up, orbit, pan and tracking.
-- Run locally: `blender -b --python 3d/blender_scene.py -- --story stories/story3d.json --out out/story3d.mp4`.
+- Run locally with generated dialogue: `python engine/toonvid_local.py render-3d stories/story3d.json -o out/story3d.mp4`. For a silent render, Blender can run the script directly.
 - Describe this as procedural starter/blockout geometry, not detailed film-quality rigged models or advanced physics.
 
 ## Honest capability boundary
