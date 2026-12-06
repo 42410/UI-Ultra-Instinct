@@ -1,27 +1,22 @@
 {
   "name": "toonvid-audio-studio",
   "display_name": "ToonVid Audio Studio",
-  "version": "0.2.0",
-  "description": "Create original 2D cartoon videos from story ideas with Hindi and English dialogue workflows.",
+  "version": "0.3.0",
+  "description": "Local-first cartoon creation with 2D Python rendering, offline Hindi and English character voices, and procedural Blender 3D.",
   "type": "chatgpt-plugin-project",
   "entry_skill": "skills/toonvid-studio/SKILL.md",
-  "backend": {
-    "framework": "FastAPI",
-    "entrypoint": "backend/main.py",
-    "health_path": "/health",
-    "create_render_path": "/v1/renders"
-  },
+  "runtime": "local-python",
   "capabilities": [
-    "2D cartoon story planning",
-    "2D vector character animation",
-    "procedural backgrounds and props",
-    "subtitles and optional speech synthesis",
-    "MP4 rendering through FFmpeg"
+    "2D cartoon story planning and rendering",
+    "offline Piper character speech",
+    "procedural Blender 3D environments",
+    "procedural characters, vehicles, robots and props",
+    "cinematic camera moves",
+    "FFmpeg MP4 output"
   ],
-  "planned_not_implemented": [
-    "natural neural Hindi and English voices",
-    "3D environments and 3D character generation",
-    "vehicle and robot 3D asset generation",
-    "advanced cinematic 3D camera system"
+  "limits": [
+    "ChatGPT web/mobile cannot run Python on the user's computer",
+    "Piper voice model files must be downloaded separately",
+    "Blender starter assets are procedural blockout geometry"
   ]
 }
