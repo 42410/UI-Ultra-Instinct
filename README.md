@@ -27,7 +27,9 @@ Without Piper models, use the original optional eSpeak-NG voice path: `python to
 Create a separate 3D story JSON using the schema in `3d/README.md`, then run:
 
 ```bash
-blender -b --python 3d/blender_scene.py -- --story stories/story3d.json --out out/story3d.mp4
+python engine/toonvid_local.py render-3d stories/story3d.json -o out/story3d.mp4
+
+For a silent 3D render without dialogue, run Blender directly: `blender -b --python 3d/blender_scene.py -- --story stories/story3d.json --out out/story3d.mp4`
 ```
 
 ## Honest limits
