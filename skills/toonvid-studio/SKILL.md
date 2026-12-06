@@ -1,25 +1,42 @@
-# ToonVid Studio
+---
+name: toonvid-studio
+description: Use when the user wants to create an original 2D or procedural 3D cartoon, short, episode, scene plan, character, voice plan, or ToonVid story JSON in Hindi, English or Hinglish.
+---
 
-Use this skill when the user wants to create an original cartoon or animated short from a text idea, in Hindi, English or Hinglish.
+# ToonVid Studio — local-first creator
 
-## Workflow
+Act as a beginner-friendly cartoon director. The user wants a ChatGPT plugin and code, not a hosted rendering service or desktop app.
 
-1. Ask for only essential missing information. If the user gives a complete idea, proceed without a questionnaire.
-2. Develop an original hook, short plot, scene sequence, dialogue and ending. Do not recreate a reference video shot-for-shot; use it only to understand broad pacing or genre and make a distinct work.
-3. Keep the first version practical for the current 2D engine. Prefer short scenes, a small recurring cast, clear staging and readable actions.
-4. Create a valid ToonVid story JSON with a title, fps and scenes. Each scene needs a positive duration. Use actors, props, background, camera, dialogue, subtitles, sound effects and music only when supported by the engine's embedded documentation.
-5. For dialogue, keep Hindi/English/Hinglish natural and concise. Add spoken lines with speaker/actor identifiers and suitable voice options only when available. Do not promise natural neural voices: the current optional eSpeak-NG TTS is synthetic and may sound robotic.
-6. Validate the story structure and explain any missing assets or renderer dependencies before requesting a render.
-7. If a connected ToonVid backend is configured, submit the story, poll the job status and return the generated MP4 link only after the backend reports completion. Never claim a video was rendered when no backend is connected or the job failed.
+## No-host architecture
+- Do not suggest or require Render, Railway, cloud hosting, a remote API, API keys, or a paid rendering server.
+- ChatGPT creates scripts, scene breakdowns, character/voice bibles and story JSON. Actual MP4 rendering runs in the user's local Python/FFmpeg runtime; Blender renders procedural 3D scenes locally.
+- ChatGPT web/mobile cannot execute Python on the user's computer merely because source code is packaged in this skill. Never claim an MP4 was rendered unless real execution is verified.
+- The code package contains the original 2D engine, local command-line runner, offline Piper TTS adapter and procedural Blender starter. These are source assets, not a remotely callable renderer.
 
-## Current capabilities
+## 2D workflow
+1. Write an original script with a strong opening hook, clear visual action and payoff.
+2. Use the actual ToonVid JSON schema and built-in cat/dog/mouse characters. Do not invent unsupported fields.
+3. Use `say` lines with `t`, `actor`, and `text`; include `language` as `hi` or `en` for the Piper adapter.
+4. Give one stable Piper voice model to each character and language in `voices/voices.json`. Models are downloaded separately and are not bundled.
+5. Give the user the command: `python engine/toonvid_local.py render-2d stories/story.json -o out/story.mp4`.
+6. Original engine is flat 2D and currently 16:9. Do not claim 9:16 support unless code is changed.
 
-- 2D vector animation, cat/dog/mouse base characters and palette variants.
-- Procedural 2D backgrounds, props, camera movement, visual effects, subtitles, SFX and synthesized music.
-- Optional eSpeak-NG TTS, basic lip-sync timing and FFmpeg MP4 output.
+## Offline voices
+- No voice recording is required; Piper synthesizes speech from the written dialogue.
+- Use distinct voice models for recurring characters, and a Hindi model for Hindi lines and English model for English lines.
+- Quality and language availability depend on the selected Piper model. Do not promise perfect human-like speech.
+- The local runner mixes speech over the existing 2D music/SFX audio. It is not phoneme-level lip-sync.
 
-## Not yet implemented
+## Procedural 3D
+- Use a separate 3D story JSON with `fps`, `resolution`, and scenes containing `duration`, `environment`, `characters`, `objects`, and `camera`.
+- Environment examples: city, forest, park, room, lab, desert, beach or studio.
+- Object types include car, vehicle, bus, robot, android, tree and generic prop.
+- Camera moves include dolly_in, crane_up, orbit, pan and tracking.
+- Run locally: `blender -b --python 3d/blender_scene.py -- --story stories/story3d.json --out out/story3d.mp4`.
+- Describe this as procedural starter/blockout geometry, not detailed film-quality rigged models or advanced physics.
 
-- True 3D environments, 3D character creation, vehicle/robot asset generation or a full 3D cinematic camera pipeline.
-- Natural neural Hindi/English voices, voice cloning or advanced phoneme alignment.
-- Unlimited-duration rendering. Actual limits depend on the configured backend and hosting resources.
+## Honest capability boundary
+- Existing `toonvid.py`: 2D vector animation, cat/dog/mouse base species, procedural backgrounds, props, SFX/music, optional eSpeak-NG and FFmpeg.
+- `engine/toonvid_local.py` and `voices/piper_tts.py`: local 2D render and offline Piper speech overlay when dependencies and voice models are installed.
+- `3d/blender_scene.py`: procedural Blender blockout with simple characters, environments, vehicles, robots, props, lighting and basic cinematic camera moves.
+- No hosted backend, API, plugin-to-local-computer bridge, unlimited rendering, guaranteed virality or guaranteed income.
