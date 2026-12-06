@@ -1,0 +1,9 @@
+{
+  "voices": {
+    "default": "voices/models/en_US-lessac-medium.onnx",
+    "narrator": {"en":"voices/models/en_US-lessac-medium.onnx","hi":"voices/models/hi_IN-pratham-medium.onnx"},
+    "cat": {"en":"voices/models/en_US-amy-medium.onnx","hi":"voices/models/hi_IN-pratham-medium.onnx"},
+    "dog": {"en":"voices/models/en_US-ryan-medium.onnx","hi":"voices/models/hi_IN-pratham-medium.onnx"},
+    "mouse": {"en":"voices/models/en_US-kristin-medium.onnx","hi":"voices/models/hi_IN-pratham-medium.onnx"}
+  }
+}
