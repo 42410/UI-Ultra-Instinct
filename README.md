@@ -1,61 +1,39 @@
-# ToonVid — ChatGPT Cartoon Video Plugin
+# ToonVid — local-first cartoon production
 
-ToonVid is a ChatGPT-focused workflow and rendering backend for creating original 2D cartoon videos from story prompts. This repository replaces the previous Electron desktop-app project; it contains no desktop UI.
+ToonVid is a ChatGPT creative workflow plus local Python source code. **There is no hosted rendering service, cloud API, or separate desktop app.** ChatGPT prepares the story and production files; local Python, FFmpeg, Piper and Blender perform rendering on the user's computer.
 
-## What is included
+## Included
 
-- `toonvid.py`: the original 2D vector cartoon engine.
-- `backend/`: a small FastAPI job service that accepts a ToonVid story JSON, renders MP4 with the engine, and serves job status and finished videos.
-- `skills/toonvid-studio/`: the ChatGPT workflow instructions for turning a user's idea into a structured cartoon story.
-- `plugin.json`: plugin project metadata.
+- `toonvid.py` — original flat 2D vector cartoon engine.
+- `engine/toonvid_local.py` — local 2D MP4 runner and dialogue mixer.
+- `voices/piper_tts.py` — offline Piper speech generation with separate voice models per character/language.
+- `3d/blender_scene.py` — procedural Blender starter for simple 3D characters, sets, vehicles, robots, props and camera moves.
+- `skills/toonvid-studio/SKILL.md` — ChatGPT production workflow.
 
-## Current engine capabilities
+## Windows setup
 
-- 2D vector characters, poses, expressions, movement and reusable props.
-- Procedural 2D backgrounds, camera zoom/pan/roll, visual effects and subtitles.
-- Story JSON with multiple scenes, timing, sound effects and generated music.
-- Optional eSpeak-NG speech synthesis and basic lip-sync/subtitles.
-- FFmpeg MP4 rendering, previews, examples and story validation.
+1. Install Python 3.11+ and FFmpeg; install Blender if you want 3D.
+2. Install packages: `python -m pip install -r requirements.txt`.
+3. For generated character voices, install Piper: `python -m pip install piper-tts`.
+4. Download compatible Piper voice models and copy `voices/voices.example.json` to `voices/voices.json`; update the model paths. The voice models are not bundled.
+5. Check: `python engine/toonvid_local.py doctor`.
+6. Create a starter story: `python toonvid.py example 04 -o stories/demo.json`.
+7. Render with local neural dialogue: `python engine/toonvid_local.py render-2d stories/demo.json -o out/demo.mp4`.
 
-## Important limitations
+Without Piper models, use the original optional eSpeak-NG voice path: `python toonvid.py render stories/demo.json -o out/demo.mp4`.
 
-This is a 2D renderer, not a 3D renderer. The included character engine has a limited set of base character types (cat, dog and mouse) with palette variations. eSpeak-NG voices are synthetic and may sound robotic; natural neural Hindi/English voices and stronger phoneme-level lip-sync are future integrations. 3D environments, advanced character/vehicle/robot asset generation and cinematic 3D camera work are not implemented in this code yet.
+## Procedural 3D
 
-The backend source is ready to deploy, but it is not hosted by this repository automatically. You must deploy it to a Python host and configure an API key before a ChatGPT plugin can call it. Rendering consumes CPU, memory, storage and hosting quota; generation is not unlimited or guaranteed free.
-
-## Local engine setup
-
-Requirements: Python 3.10+, FFmpeg, and optionally eSpeak-NG.
-
-```bash
-pip install -r requirements.txt
-python toonvid.py doctor
-python toonvid.py examples
-python toonvid.py example 04 -o sample.json
-python toonvid.py render sample.json -o sample.mp4
-```
-
-## Backend setup
+Create a separate 3D story JSON using the schema in `3d/README.md`, then run:
 
 ```bash
-cd backend
-pip install -r requirements.txt
-export TOONVID_API_KEY="choose-a-long-random-secret"
-export TOONVID_ENGINE_PATH="../toonvid.py"
-uvicorn main:app --host 0.0.0.0 --port 8000
+blender -b --python 3d/blender_scene.py -- --story stories/story3d.json --out out/story3d.mp4
 ```
 
-On Windows PowerShell, set environment variables with `$env:TOONVID_API_KEY="..."`.
+## Honest limits
 
-Check `GET /health`. Submit a story to `POST /v1/renders` with JSON body `{"story": { ... ToonVid story JSON ... }}` and header `X-API-Key`. Poll `GET /v1/renders/{job_id}`; download the result from `GET /v1/renders/{job_id}/video`.
-
-## ChatGPT plugin integration
-
-The ChatGPT workflow skill is in `skills/toonvid-studio/SKILL.md`. The API base URL and authentication secret must be configured in the plugin's connected action/OpenAPI setup by the plugin owner. Never commit API secrets to GitHub.
-
-## Roadmap
-
-1. Deploy and connect the 2D render backend.
-2. Improve Hindi/English voice selection and speech quality using a neural TTS provider.
-3. Add better character consistency and richer 2D asset libraries.
-4. Add a separate 3D pipeline for environments, characters, vehicles, robots and cinematic cameras.
+- ChatGPT web/mobile cannot execute Python on your personal computer. This plugin can prepare stories, JSON and commands; local Python/Blender creates the MP4.
+- The original ToonVid engine is flat 2D, 16:9, with cat/dog/mouse base characters.
+- Piper voices run offline after model download. Quality and available languages depend on the selected voice model.
+- The Blender script creates procedural blockout geometry, not detailed film-quality rigged characters. It is a starter 3D scene pipeline.
+- Rendering speed and maximum practical duration depend on your computer, memory and storage. No unlimited rendering promise.
