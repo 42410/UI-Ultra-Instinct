@@ -1,0 +1,54 @@
+{
+  "fps": 24,
+  "resolution": [1280, 720],
+  "scenes": [
+    {
+      "duration": 5,
+      "environment": "city",
+      "characters": [
+        {"id": "hero", "x": 0, "y": -1, "z": 0, "color": "#f2a45b"}
+      ],
+      "objects": [
+        {"type": "food_stall", "x": -3.5, "y": 1, "z": 0, "color": "#e85d3f"},
+        {"type": "samosa", "x": 2.2, "y": -0.5, "z": 0, "color": "#e8a52b"},
+        {"type": "pani_puri", "x": 3.5, "y": 0.5, "z": 0, "color": "#d8b36a"}
+      ],
+      "camera": {"move": "dolly_in", "lens": 42, "location": [0, -18, 8], "target": [0, 0, 1.5]},
+      "say": [
+        {"t": 0.6, "actor": "hero", "text": "Aaj toh full street food party hogi!", "language": "hi"}
+      ]
+    },
+    {
+      "duration": 5,
+      "environment": "city",
+      "characters": [
+        {"id": "hero", "x": 0, "y": -1, "z": 0, "color": "#f2a45b"}
+      ],
+      "objects": [
+        {"type": "samosa", "x": -2.5, "y": -1, "z": 1, "color": "#e8a52b"},
+        {"type": "noodles", "x": 0, "y": 0, "z": 1.5, "color": "#e7c34b"},
+        {"type": "pani_puri", "x": 2.5, "y": -1, "z": 1, "color": "#d8b36a"},
+        {"type": "flying_food", "x": 4, "y": 1, "z": 2, "color": "#f07838"}
+      ],
+      "camera": {"move": "orbit", "lens": 50, "location": [0, -16, 9], "target": [0, 0, 1.8]},
+      "say": [
+        {"t": 0.4, "actor": "hero", "text": "Arre! Yeh sab hawa mein kaise ud raha hai?", "language": "hi"}
+      ]
+    },
+    {
+      "duration": 5,
+      "environment": "city",
+      "characters": [
+        {"id": "hero", "x": 0, "y": -1, "z": 0, "color": "#f2a45b"}
+      ],
+      "objects": [
+        {"type": "giant_samosa", "x": 1.2, "y": -1, "z": 0, "color": "#f0a52b"},
+        {"type": "food_tornado", "x": -2.5, "y": 1, "z": 1.5, "color": "#e85d3f"}
+      ],
+      "camera": {"move": "crane_up", "lens": 38, "location": [0, -17, 8], "target": [0, 0, 1.6]},
+      "say": [
+        {"t": 0.5, "actor": "hero", "text": "Yeh khana hai ya food ka toofaan?!", "language": "hi"}
+      ]
+    }
+  ]
+}
