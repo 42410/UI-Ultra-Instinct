@@ -1,0 +1,29 @@
+{
+  "fps": 24,
+  "resolution": [1280, 720],
+  "scenes": [
+    {
+      "duration": 5,
+      "environment": "city",
+      "characters": [
+        {"id": "hero", "x": 0, "y": 0, "color": "#e7a45b"}
+      ],
+      "objects": [
+        {"type": "car", "x": 3, "y": 0, "color": "#2f80c9"},
+        {"type": "robot", "x": -3, "y": 0, "color": "#b9bfc9"}
+      ],
+      "camera": {"move": "dolly_in", "lens": 42}
+    },
+    {
+      "duration": 4,
+      "environment": "forest",
+      "characters": [
+        {"id": "hero", "x": 0, "y": 0, "color": "#e7a45b"}
+      ],
+      "objects": [
+        {"type": "tree", "x": 4, "y": 1, "color": "#33894a"}
+      ],
+      "camera": {"move": "orbit", "lens": 50}
+    }
+  ]
+}
