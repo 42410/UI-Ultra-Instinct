@@ -8,6 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from voices.piper_tts import generate_story_audio
 ENGINE = ROOT / "toonvid.py"
+if not ENGINE.is_file():
+    bundled_engine = ROOT.parents[1] / "assets" / "engine" / "toonvid.py"
+    if bundled_engine.is_file(): ENGINE = bundled_engine
 BLENDER_SCRIPT = ROOT / "3d" / "blender_scene.py"
 VOICE_CONFIG = ROOT / "voices" / "voices.json"
 
