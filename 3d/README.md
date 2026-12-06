@@ -2,7 +2,10 @@
 
 This Blender script creates a stylized procedural blockout: simple character bodies/faces, city/forest/room sets, vehicles, robots, props, lighting and animated camera moves. It is a starter scene generator, not a library of finished rigged film-quality models.
 
-Run:
+Run with generated dialogue:
+python engine/toonvid_local.py render-3d stories/story3d.json -o out/story3d.mp4
+
+Run Blender directly for a silent render:
 blender -b --python 3d/blender_scene.py -- --story stories/story3d.json --out out/story3d.mp4
 
 Story shape:
