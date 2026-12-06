@@ -1,6 +1,10 @@
-node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
 .env
+backend/data/
+*.mp4
+*.wav
+*.png
 .DS_Store
-release/
-data/
-*.log

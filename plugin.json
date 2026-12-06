@@ -1,0 +1,27 @@
+{
+  "name": "toonvid-audio-studio",
+  "display_name": "ToonVid Audio Studio",
+  "version": "0.2.0",
+  "description": "Create original 2D cartoon videos from story ideas with Hindi and English dialogue workflows.",
+  "type": "chatgpt-plugin-project",
+  "entry_skill": "skills/toonvid-studio/SKILL.md",
+  "backend": {
+    "framework": "FastAPI",
+    "entrypoint": "backend/main.py",
+    "health_path": "/health",
+    "create_render_path": "/v1/renders"
+  },
+  "capabilities": [
+    "2D cartoon story planning",
+    "2D vector character animation",
+    "procedural backgrounds and props",
+    "subtitles and optional speech synthesis",
+    "MP4 rendering through FFmpeg"
+  ],
+  "planned_not_implemented": [
+    "natural neural Hindi and English voices",
+    "3D environments and 3D character generation",
+    "vehicle and robot 3D asset generation",
+    "advanced cinematic 3D camera system"
+  ]
+}

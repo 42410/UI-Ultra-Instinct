@@ -1,57 +1,61 @@
-# UI - Ultra Instinct
+# ToonVid — ChatGPT Cartoon Video Plugin
 
-A beginner-friendly AI animation studio for Windows, built with Electron and a local Express server.
+ToonVid is a ChatGPT-focused workflow and rendering backend for creating original 2D cartoon videos from story prompts. This repository replaces the previous Electron desktop-app project; it contains no desktop UI.
 
-## Current features
+## What is included
 
-- Dark desktop studio interface with Dashboard and module navigation
-- AI Director: turns a story idea into an editable five-shot outline
-- Text-to-video generation through Replicate's model API
-- Optional first-frame image upload
-- Character library with appearance and personality notes
-- Scene builder with environment, lighting and camera notes
-- Local project save/open/delete
-- Timeline clip list and MP4 concatenation export using FFmpeg
-- Media asset uploads stored locally
-- Windows installer build configuration
+- `toonvid.py`: the original 2D vector cartoon engine.
+- `backend/`: a small FastAPI job service that accepts a ToonVid story JSON, renders MP4 with the engine, and serves job status and finished videos.
+- `skills/toonvid-studio/`: the ChatGPT workflow instructions for turning a user's idea into a structured cartoon story.
+- `plugin.json`: plugin project metadata.
 
-## Requirements
+## Current engine capabilities
 
-- Windows 10/11 (64-bit)
-- Node.js 20 or newer
-- Internet connection for AI video generation
-- A Replicate account and API token for paid video generation
+- 2D vector characters, poses, expressions, movement and reusable props.
+- Procedural 2D backgrounds, camera zoom/pan/roll, visual effects and subtitles.
+- Story JSON with multiple scenes, timing, sound effects and generated music.
+- Optional eSpeak-NG speech synthesis and basic lip-sync/subtitles.
+- FFmpeg MP4 rendering, previews, examples and story validation.
 
-## Run the app
+## Important limitations
 
-1. Install Node.js from https://nodejs.org/.
-2. Download this repository or clone it:
-   `git clone https://github.com/42410/UI-Ultra-Instinct.git`
-3. Open the project folder in Terminal / PowerShell.
-4. Run `npm install`.
-5. Copy `.env.example` to `.env`.
-6. Add your private Replicate token to `.env` as `REPLICATE_API_TOKEN=r8_...`.
-7. Run `npm start` to open the desktop studio.
+This is a 2D renderer, not a 3D renderer. The included character engine has a limited set of base character types (cat, dog and mouse) with palette variations. eSpeak-NG voices are synthetic and may sound robotic; natural neural Hindi/English voices and stronger phoneme-level lip-sync are future integrations. 3D environments, advanced character/vehicle/robot asset generation and cinematic 3D camera work are not implemented in this code yet.
 
-You can also run `npm run web` and open http://127.0.0.1:4173 in a browser.
+The backend source is ready to deploy, but it is not hosted by this repository automatically. You must deploy it to a Python host and configure an API key before a ChatGPT plugin can call it. Rendering consumes CPU, memory, storage and hosting quota; generation is not unlimited or guaranteed free.
 
-## Build a Windows installer
+## Local engine setup
 
-Run `npm install`, then `npm run dist`. The installer is written to the `release` folder.
+Requirements: Python 3.10+, FFmpeg, and optionally eSpeak-NG.
 
-## Important notes
+```bash
+pip install -r requirements.txt
+python toonvid.py doctor
+python toonvid.py examples
+python toonvid.py example 04 -o sample.json
+python toonvid.py render sample.json -o sample.mp4
+```
 
-- Never commit your `.env` file or share your API token.
-- Replicate generation is not free; provider charges and model availability are controlled by Replicate.
-- The AI Director currently creates a structured starter outline locally; it is not yet an LLM-powered scriptwriter.
-- Character consistency controls, full manga panel parsing, lip-sync generation, multi-track audio editing, advanced transitions, and long-form rendering are planned next modules, not yet implemented.
-- The timeline currently sequences generated clips; precise drag editing and audio tracks are not included in this first build.
-- Video export requires generated clips to be downloadable and compatible with FFmpeg's concat demuxer.
+## Backend setup
 
-## Project layout
+```bash
+cd backend
+pip install -r requirements.txt
+export TOONVID_API_KEY="choose-a-long-random-secret"
+export TOONVID_ENGINE_PATH="../toonvid.py"
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
 
-- `electron/main.cjs` — desktop window and local server launcher
-- `server.js` — local API, Replicate connection, project storage and export
-- `public/index.html` — studio interface
-- `public/app.css` — studio styling
-- `public/app.js` — UI behavior and project workflows
+On Windows PowerShell, set environment variables with `$env:TOONVID_API_KEY="..."`.
+
+Check `GET /health`. Submit a story to `POST /v1/renders` with JSON body `{"story": { ... ToonVid story JSON ... }}` and header `X-API-Key`. Poll `GET /v1/renders/{job_id}`; download the result from `GET /v1/renders/{job_id}/video`.
+
+## ChatGPT plugin integration
+
+The ChatGPT workflow skill is in `skills/toonvid-studio/SKILL.md`. The API base URL and authentication secret must be configured in the plugin's connected action/OpenAPI setup by the plugin owner. Never commit API secrets to GitHub.
+
+## Roadmap
+
+1. Deploy and connect the 2D render backend.
+2. Improve Hindi/English voice selection and speech quality using a neural TTS provider.
+3. Add better character consistency and richer 2D asset libraries.
+4. Add a separate 3D pipeline for environments, characters, vehicles, robots and cinematic cameras.
