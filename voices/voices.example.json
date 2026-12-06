@@ -1,9 +1,21 @@
 {
   "voices": {
-    "default": "voices/models/en_US-lessac-medium.onnx",
-    "narrator": {"en":"voices/models/en_US-lessac-medium.onnx","hi":"voices/models/hi_IN-pratham-medium.onnx"},
-    "cat": {"en":"voices/models/en_US-amy-medium.onnx","hi":"voices/models/hi_IN-pratham-medium.onnx"},
-    "dog": {"en":"voices/models/en_US-ryan-medium.onnx","hi":"voices/models/hi_IN-pratham-medium.onnx"},
-    "mouse": {"en":"voices/models/en_US-kristin-medium.onnx","hi":"voices/models/hi_IN-pratham-medium.onnx"}
+    "default": "voices/models/english_default.onnx",
+    "narrator": {
+      "en": "voices/models/english_narrator.onnx",
+      "hi": "voices/models/hindi_narrator.onnx"
+    },
+    "cat": {
+      "en": "voices/models/english_cat.onnx",
+      "hi": "voices/models/hindi_cat.onnx"
+    },
+    "dog": {
+      "en": "voices/models/english_dog.onnx",
+      "hi": "voices/models/hindi_dog.onnx"
+    },
+    "mouse": {
+      "en": "voices/models/english_mouse.onnx",
+      "hi": "voices/models/hindi_mouse.onnx"
+    }
   }
 }
